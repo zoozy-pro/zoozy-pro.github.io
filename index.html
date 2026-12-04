@@ -3,9 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VISHNU | Personal Website</title>
+
+<title>ZOOZY | Official Website</title>
+
+<meta name="description" content="Welcome to ZOOZY's personal website. Explore my skills, projects and creativity.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+:root {
+    --bg: #070914;
+    --card: #101426;
+    --primary: #00e5ff;
+    --secondary: #8b5cf6;
+    --text: #ffffff;
+    --muted: #9ca8c2;
+    --border: rgba(255,255,255,0.09);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,309 +36,861 @@
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #080b16;
-    color: white;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
-/* NAVBAR */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   BACKGROUND EFFECTS
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #00d9ff;
+    filter: blur(180px);
+    opacity: 0.09;
+    top: -150px;
+    left: -150px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #793cff;
+    filter: blur(180px);
+    opacity: 0.10;
+    bottom: -150px;
+    right: -150px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
 nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    background: rgba(7,9,20,0.78);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 9%;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    background: rgba(8,11,22,0.9);
-    backdrop-filter: blur(15px);
-    z-index: 1000;
 }
 
 .logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #00e5ff;
+    font-size: 27px;
+    font-weight: 900;
     letter-spacing: 3px;
+    background: linear-gradient(90deg,#00e5ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #b9c2d6;
     transition: 0.3s;
 }
 
-nav a:hover {
-    color: #00e5ff;
+.nav-links a:hover {
+    color: var(--primary);
 }
 
-/* HERO */
+.nav-contact {
+    padding: 11px 22px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    color: var(--primary) !important;
+}
+
+.nav-contact:hover {
+    background: var(--primary);
+    color: #000 !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 120px 20px 60px;
-    background:
-    radial-gradient(circle at 50% 40%, #142c50 0%, #080b16 65%);
+    padding: 140px 20px 80px;
+    position: relative;
 }
 
-.hero h3 {
-    color: #00e5ff;
-    font-size: 20px;
-    letter-spacing: 5px;
+.hero-content {
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid rgba(0,229,255,0.3);
+    background: rgba(0,229,255,0.07);
+    border-radius: 30px;
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 30px;
 }
 
 .hero h1 {
-    font-size: clamp(55px, 10vw, 100px);
-    margin: 15px 0;
-    background: linear-gradient(90deg,#00e5ff,#8b5cf6);
-    background-clip: text;
+    font-size: clamp(65px,12vw,125px);
+    font-weight: 900;
+    letter-spacing: -6px;
+    line-height: 1.1;
+    background: linear-gradient(90deg,#00e5ff,#ffffff,#9b5cff);
     -webkit-background-clip: text;
+    background-clip: text;
     color: transparent;
+    animation: fadeUp 1s ease;
+}
+
+.hero h2 {
+    font-size: clamp(19px,3vw,27px);
+    margin-top: 20px;
+    color: #d4dbea;
+    font-weight: 500;
 }
 
 .hero p {
-    color: #b8c3d9;
-    font-size: 18px;
-    margin-bottom: 35px;
+    max-width: 600px;
+    margin: 25px auto 35px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 16px;
 }
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
 
 .btn {
     display: inline-block;
-    padding: 14px 32px;
-    background: linear-gradient(90deg,#00e5ff,#7955ff);
-    border-radius: 30px;
+    padding: 15px 32px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg,#00d9ff,#7955ff);
     color: white;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
+    box-shadow: 0 5px 25px rgba(0,220,255,0.2);
 }
 
-.btn:hover {
+.btn-primary:hover {
     transform: translateY(-5px);
-    box-shadow: 0 0 25px #00e5ff;
+    box-shadow: 0 10px 35px rgba(0,220,255,0.4);
 }
 
-/* GENERAL SECTIONS */
-section {
-    padding: 100px 10%;
+.btn-outline {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section:not(.hero) {
+    padding: 110px 0;
+}
+
+.section-heading {
     text-align: center;
+    margin-bottom: 55px;
 }
 
-.section-title {
-    font-size: 38px;
-    margin-bottom: 45px;
-}
-
-.section-title span {
-    color: #00e5ff;
-}
-
-/* ABOUT */
-.about-box {
-    max-width: 750px;
-    margin: auto;
-    padding: 35px;
-    border: 1px solid #263b5d;
-    border-radius: 20px;
-    background: #10182b;
-    color: #bdc8dd;
-    line-height: 1.9;
-    font-size: 17px;
-}
-
-/* SKILLS */
-.skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-    gap: 20px;
-}
-
-.skill {
-    padding: 35px 20px;
-    border: 1px solid #243958;
-    background: #10182b;
-    border-radius: 15px;
-    transition: 0.3s;
-    font-size: 19px;
-}
-
-.skill:hover {
-    transform: translateY(-10px);
-    border-color: #00e5ff;
-    box-shadow: 0 0 20px #00e5ff30;
-}
-
-/* PROJECTS */
-.projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 25px;
-}
-
-.project {
-    background: #10182b;
-    border: 1px solid #263b5d;
-    border-radius: 18px;
-    padding: 35px 20px;
-    transition: 0.3s;
-}
-
-.project:hover {
-    transform: translateY(-8px);
-    border-color: #00e5ff;
-}
-
-.project h3 {
-    color: #00e5ff;
+.section-heading .small-title {
+    color: var(--primary);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 800;
     margin-bottom: 15px;
 }
 
-.project p {
-    color: #bdc8dd;
-    line-height: 1.7;
+.section-heading h2 {
+    font-size: clamp(35px,5vw,50px);
+    font-weight: 800;
 }
 
-/* CONTACT */
-.contact p {
-    color: #bdc8dd;
-    margin-bottom: 25px;
-    font-size: 18px;
+.section-heading h2 span {
+    background: linear-gradient(90deg,#00e5ff,#9b5cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-/* FOOTER */
-footer {
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 50px;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(22,32,57,0.9),
+        rgba(12,17,33,0.9)
+    );
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 70px rgba(0,0,0,0.2);
     text-align: center;
-    padding: 25px;
+}
+
+.about-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    border-radius: 25px;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    background: linear-gradient(135deg,#00e5ff30,#8b5cf630);
+    border: 1px solid #00e5ff40;
+}
+
+.about-card p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 16px;
+}
+
+/* =========================
+   SKILLS SECTION
+========================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 35px 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(0,229,255,0.08);
+}
+
+.skill-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =========================
+   PROJECT SECTION
+========================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 35px;
+    background: linear-gradient(145deg,#121b32,#0c1020);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary);
+    box-shadow: 0 15px 40px rgba(139,92,246,0.1);
+}
+
+.project-icon {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.project-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 30px;
+    border-radius: 25px;
+    text-align: center;
+    background:
+    radial-gradient(circle at top,#17334e,#101426 70%);
+    border: 1px solid rgba(0,229,255,0.2);
+}
+
+.contact-box h2 {
+    font-size: clamp(30px,5vw,45px);
+    margin-bottom: 20px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 15px;
+    text-align: center;
     background: #050711;
-    color: #8190aa;
+}
+
+footer p {
+    color: #78859e;
+    font-size: 13px;
+    line-height: 2;
 }
 
 footer span {
-    color: #00e5ff;
+    color: var(--primary);
+    font-weight: 800;
 }
 
-/* MOBILE */
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:900px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
 @media(max-width:650px) {
-    nav {
-        padding: 18px 5%;
+
+    .container,
+    .nav-content {
+        width: 90%;
     }
 
-    nav a {
-        margin-left: 10px;
-        font-size: 12px;
+    .menu-btn {
+        display: block;
     }
 
-    .logo {
-        font-size: 21px;
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        width: 90%;
+        padding: 25px;
+        flex-direction: column;
+        gap: 25px;
+        background: #101426;
+        border: 1px solid var(--border);
+        border-radius: 18px;
     }
 
-    section {
-        padding: 80px 6%;
+    .nav-links.show {
+        display: flex;
     }
 
-    .hero p {
-        font-size: 16px;
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    section:not(.hero) {
+        padding: 80px 0;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 25px 10px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 30px 22px;
+    }
+
+    .contact-box {
+        padding: 45px 20px;
     }
 }
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
+
 <nav>
-    <div class="logo">VISHNU.</div>
-    <div>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+    <div class="nav-content">
+
+        <a href="#home" class="logo">ZOOZY.</a>
+
+        <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact" class="nav-contact">Contact Me ↗</a>
+        </div>
+
     </div>
 </nav>
 
-<!-- HOME -->
+
+<!-- HERO SECTION -->
+
 <section class="hero" id="home">
-    <div>
-        <h3>HELLO, WELCOME TO MY WORLD</h3>
-        <h1>I'm Vishnu</h1>
-        <p>Dream Big. Work Hard. Create Something Amazing.</p>
-        <a href="#about" class="btn">Explore More →</a>
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✦ WELCOME TO MY DIGITAL WORLD
+        </div>
+
+        <h1>ZOOZY</h1>
+
+        <h2>Dreamer. Creator. Explorer.</h2>
+
+        <p>
+            Dream Big. Work Hard. Create Something Amazing.
+            Welcome to my personal space on the internet.
+            Explore my world, my creativity and my journey.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#about" class="btn btn-primary">
+                Explore My World →
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+
     </div>
+
 </section>
 
-<!-- ABOUT -->
+
+<!-- ABOUT SECTION -->
+
 <section id="about">
-    <h2 class="section-title">About <span>Me</span></h2>
 
-    <div class="about-box">
-        <p>
-            Hello! I'm Vishnu. Welcome to my personal website.
-            I'm passionate about technology, creativity and learning
-            new things. I believe in working hard, thinking differently
-            and turning dreams into reality.
-        </p>
-        <br>
-        <p>
-            This is my little space on the internet where you can
-            learn more about me and explore my interests.
-        </p>
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="small-title">GET TO KNOW ME</div>
+
+            <h2>About <span>Me</span></h2>
+
+        </div>
+
+        <div class="about-card reveal">
+
+            <div class="about-icon">👨‍💻</div>
+
+            <p>
+                Hello! I'm Zoozy. Welcome to my personal website.
+
+                I'm passionate about technology, creativity and
+                learning new things. I believe in working hard,
+                thinking differently and turning dreams into reality.
+            </p>
+
+            <br>
+
+            <p>
+                This is my little space on the internet where you can
+                learn more about me and explore my interests.
+                Every day is a new opportunity to learn, create
+                and become better.
+            </p>
+
+        </div>
+
     </div>
+
 </section>
 
-<!-- SKILLS -->
+
+<!-- SKILLS SECTION -->
+
 <section id="skills">
-    <h2 class="section-title">My <span>Skills</span></h2>
 
-    <div class="skills">
-        <div class="skill">💻 Web Design</div>
-        <div class="skill">🌐 HTML & CSS</div>
-        <div class="skill">⚡ JavaScript</div>
-        <div class="skill">🎨 Creativity</div>
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="small-title">WHAT I DO</div>
+
+            <h2>My <span>Skills</span></h2>
+
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">💻</div>
+                <h3>Web Design</h3>
+                <p>Creating beautiful websites.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🌐</div>
+                <h3>HTML & CSS</h3>
+                <p>Building modern web pages.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Adding interactive features.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🎨</div>
+                <h3>Creativity</h3>
+                <p>Turning ideas into reality.</p>
+            </div>
+
+        </div>
+
     </div>
+
 </section>
 
-<!-- PROJECTS -->
+
+<!-- PROJECTS SECTION -->
+
 <section id="projects">
-    <h2 class="section-title">My <span>Projects</span></h2>
 
-    <div class="projects">
-        <div class="project">
-            <h3>🌐 Website Design</h3>
-            <p>Creating modern and attractive websites.</p>
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="small-title">MY WORK</div>
+
+            <h2>Featured <span>Projects</span></h2>
+
         </div>
 
-        <div class="project">
-            <h3>💡 Creative Ideas</h3>
-            <p>Exploring new ideas and turning them into reality.</p>
+        <div class="project-grid">
+
+            <div class="project-card reveal">
+
+                <div class="project-icon">🌐</div>
+
+                <h3>Website Design</h3>
+
+                <p>
+                    Creating modern, responsive and attractive
+                    websites with beautiful user interfaces.
+                </p>
+
+            </div>
+
+            <div class="project-card reveal">
+
+                <div class="project-icon">💡</div>
+
+                <h3>Creative Ideas</h3>
+
+                <p>
+                    Exploring innovative ideas and transforming
+                    imagination into something meaningful.
+                </p>
+
+            </div>
+
+            <div class="project-card reveal">
+
+                <div class="project-icon">🚀</div>
+
+                <h3>Future Goals</h3>
+
+                <p>
+                    Learning new technologies and building
+                    amazing projects for the future.
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="project">
-            <h3>🚀 Future Goals</h3>
-            <p>Learning new technologies and building amazing things.</p>
-        </div>
     </div>
+
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-    <h2 class="section-title">Contact <span>Me</span></h2>
 
-    <p>Thanks for visiting my personal website!</p>
+<!-- CONTACT SECTION -->
 
-    <a href="mailto:yourmail@example.com" class="btn">
-        Get In Touch ✉
-    </a>
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <div class="badge">
+                ✦ LET'S CONNECT
+            </div>
+
+            <h2>Let's Create Something <br>
+            <span style="color:#00e5ff">Amazing Together.</span></h2>
+
+            <p>
+                Thanks for visiting my website!
+                Feel free to get in touch.
+            </p>
+
+            <a href="mailto:yourmail@example.com"
+            class="btn btn-primary">
+                Get In Touch ✉
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
+
 
 <!-- FOOTER -->
+
 <footer>
-    <p>© 2026 <span>VISHNU</span>. All Rights Reserved.</p>
-    <p>Designed with ❤️ by Vishnu</p>
+
+    <p>
+        © 2026 <span>ZOOZY</span>. All Rights Reserved.
+    </p>
+
+    <p>
+        Designed with ❤️ by ZOOZY
+    </p>
+
 </footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+</script>
 
 </body>
 </html>
